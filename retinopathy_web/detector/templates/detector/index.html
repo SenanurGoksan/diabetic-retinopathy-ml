@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetic Retinopathy Web App</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #e0f7fa;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .upload-box {
+            border: 2px dashed #007bff;
+            padding: 20px;
+            text-align: center;
+            background-color: white;
+            cursor: pointer;
+        }
+        .upload-box:hover {
+            background-color: #f1f1f1;
+        }
+        .submit-btn {
+            width: 100%;
+        }
+        .image-preview {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">Diabetic Retinopathy Web App</h1>
+        <p class="text-center">Diyabetik retinopati olma olasılığınızı hesaplamak için aşağıdaki boşluğa retina görselinizi yükleyin. Hadi başlayalım!</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="upload-box" onclick="document.getElementById('imageUpload').click();">
+                        <input type="file" id="imageUpload" name="image" accept="image/*" style="display:none;">
+                        <p>Görsel yüklemek için buraya tıklayın</p>
+                    </div>
+                    <div class="image-preview" id="imagePreview"></div>
+                    <button type="submit" class="btn btn-primary mt-3 submit-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('imageUpload').addEventListener('change', function(event) {
+            var imagePreview = document.getElementById('imagePreview');
+            var file = event.target.files[0];
+            var reader = new FileReader();
+            
+            reader.onload = function(e) {
+                var img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = 'img-fluid';
+                imagePreview.innerHTML = '';
+                imagePreview.appendChild(img);
+            }
+            
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
